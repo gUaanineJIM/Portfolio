@@ -1,0 +1,202 @@
+/* Reading takes place inside bound faces, never in nested scrolling panels. */
+html,body { height:100%; overflow:hidden; }
+body { height:100svh; padding:0; display:flex; flex-direction:column; }
+.site-header { flex:0 0 64px; height:64px; width:100%; padding:10px 28px; }
+.journal-stage { flex:1; min-height:0; width:100%; margin:0 auto; padding:0 48px 96px 28px; display:flex; flex-direction:column; }
+.stage-caption { flex-shrink:0; height:25px; padding-bottom:12px; }
+.book-viewport { flex:1; min-height:0; height:auto; }
+.face-scroll { overflow:hidden; overscroll-behavior:none; }
+.face-scroll > .chapter { min-height:0; height:100%; padding:24px 30px; }
+.book-section .chapter-header { margin-bottom:23px; }
+.book-section .chapter-header h2 { font-size:38px; overflow-wrap:anywhere; }
+.book-section .chapter-header .chapter-intro { margin-top:10px; }
+.book-section > p,.book-section .editorial-block p { font-size:16px; line-height:1.65; color:var(--muted); }
+.page-subheading { font-size:27px; margin-bottom:18px; }
+.book-section .about-lead { display:block; border:0; padding:0; margin:0; }
+.book-section .about-lead img { width:72px; height:72px; margin-bottom:18px; }
+.book-section .about-lead p { font-size:16px; line-height:1.65; }
+.book-section .degree-card { margin-bottom:0; }
+.book-section .skill-groups { gap:20px; }
+.book-section .skill-group { padding-bottom:18px; }
+.book-section .margin-note { font-size:17px !important; margin-top:20px; }
+.intro-socials { display:flex; flex-wrap:wrap; gap:22px; margin:28px 0; }
+.book-project-image { height:140px; border:1px solid var(--line); border-radius:4px; }
+.book-project-stack { margin:22px 0; }
+.project-resource-button { margin-top:26px; }
+.book-feature-list { padding:0; margin:0; list-style:none; display:grid; gap:15px; font-size:16px; }
+.book-feature-list li { display:flex; align-items:flex-start; gap:10px; }
+.book-feature-list svg { color:var(--accent); margin-top:4px; }
+.book-section .timeline { margin-top:25px; }
+.book-section .timeline li > p:last-child { font-size:16px; }
+.book-section .resume-placeholder { padding:25px 18px; margin-top:12px; }
+.book-resume-download { margin-top:18px; }
+.book-section .contact-links { margin-top:8px; }
+.book-section .contact-row { padding:15px 0; }
+.book-section .thank-you { margin:24px 0 32px; }
+.face-scroll > .chapter.paged-cover { justify-content:center; padding:20px 28px; }
+.face-scroll .paged-cover .portrait-wrap { width:90px; height:90px; margin:15px 0; }
+.face-scroll .paged-cover h1 { font-size:50px; margin:8px 0 14px; }
+.face-scroll .paged-cover .cover-divider { margin:18px 0; }
+.face-scroll .paged-cover .button { margin-top:22px; }
+.face-scroll .contents-page { padding:18px 26px; }
+.face-scroll .contents-page .contents-title { display:none; }
+.face-scroll .contents-page .contents-nav { margin-top:16px; }
+.face-scroll .contents-nav button { padding-block:3px; font-size:14px; line-height:1.4; }
+.face-scroll .contents-bottom { padding-top:18px; }
+.face-scroll .contents-bottom p { font-size:16px; }
+.closing-notes { justify-content:center; gap:20px; }
+.closing-notes h2 { font-size:37px; }
+.closing-notes .short-rule { margin:0; }
+.closing-notes .margin-note { margin-top:0; }
+.face-scroll .back-cover { gap:16px; }
+.face-scroll .back-cover h2 { font-size:40px; }
+.page-ellipsis { display:grid; place-items:center; width:20px; height:24px; color:var(--muted); }
+.reader-position > span:first-of-type { max-width:330px; line-height:1.25; }
+.keyboard-hint { flex-shrink:0; height:18px; margin:8px 0 0; }
+.site-footer { position:fixed; bottom:16px; left:24px; right:24px; padding:0; pointer-events:none; }
+.contents-dialog { overflow:hidden; }
+.contents-dialog .contents-title { display:none; }
+.contents-dialog .contents-nav { margin-top:14px; }
+.contents-dialog .contents-nav button { padding-block:5px; line-height:1.4; }
+.contents-dialog .contents-page { padding:20px 28px; }
+.contents-dialog .contents-bottom { padding-top:16px; }
+/* Project photos, overview, and features are separate sheets as well. */
+.paged-project-dialog { height:min(780px,calc(100svh - 40px)); max-height:calc(100svh - 40px); overflow:hidden; }
+.paged-project-dialog .dialog-content { height:100%; padding:26px 32px 16px; display:flex; flex-direction:column; min-height:0; }
+.project-book-header { flex-shrink:0; padding-bottom:18px; }
+.paged-project-dialog .dialog-close { position:static; margin:0; }
+.paged-project-dialog .dialog-content h2 { font-size:42px; margin:8px 45px 6px 0; }
+.project-book-sheets { flex:1; min-height:0; position:relative; }
+.project-modal-sheet { height:100%; min-height:0; animation:modal-sheet-in 160ms ease-out; }
+.modal-photo-page { height:100%; display:flex; flex-direction:column; }
+.modal-photo-page img { flex:1; min-height:0; height:0; width:100%; aspect-ratio:auto; object-fit:contain; }
+.modal-photo-page figcaption { flex-shrink:0; }
+.modal-text-page { max-width:790px; margin:0 auto; height:100%; }
+.paged-project-dialog .modal-text-page h3 { font-size:27px; margin:0 0 16px; }
+.paged-project-dialog .modal-text-page p + h3 { margin-top:25px; }
+.paged-project-dialog .modal-text-page .feature-list { grid-template-columns:1fr 1fr; font-size:16px; gap:15px; }
+.project-book-controls { display:flex; flex-shrink:0; align-items:center; justify-content:space-between; padding-top:12px; margin-top:16px; border-top:1px solid var(--line); }
+.project-book-controls > span { text-align:center; font-size:14px; color:var(--accent); line-height:1.4; }
+.modal-page-number { display:block; font-size:12px; color:var(--muted); }
+@keyframes modal-sheet-in { from { opacity:0; translate:8px 0; } to { opacity:1; translate:0 0; } }
+@media(max-height:850px) {
+    .face-scroll > .chapter { padding:20px 26px; }
+    .book-section .chapter-header h2 { font-size:34px; }
+    .book-project-image { height:110px; }
+    .book-feature-list { font-size:15px; line-height:1.5; gap:10px; }
+    .face-scroll .paged-cover .portrait-wrap { width:72px; height:72px; margin:12px 0; }
+    .face-scroll .paged-cover .cover-divider { margin:14px 0; }
+    .face-scroll .paged-cover .button { margin-top:14px; }
+}
+@media(max-width:1199px) { .site-footer { display:none; } }
+@media(max-width:899px) {
+    .site-header { flex-basis:56px; height:56px; padding:8px 16px; }
+    .journal-stage { padding:0 10px 84px; margin:0 auto; }
+    .stage-caption { height:20px; padding-bottom:8px; }
+    .book-viewport { height:auto; }
+    .keyboard-hint { display:none; }
+    .face-scroll > .chapter,.face-scroll > .chapter.cover { padding:20px; }
+    .book-section .chapter-header { margin-bottom:20px; }
+    .book-section .chapter-header h2 { font-size:32px; }
+    .book-section .chapter-intro { font-size:14px; line-height:1.55; }
+    .book-section .skill-groups { gap:18px; }
+    .book-section .skill-group { padding-bottom:15px; }
+    .book-section .skill-group h3 { font-size:25px; margin-bottom:12px; }
+    .book-section .badges { gap:6px; }
+    .book-section .badges span { padding:4px 8px; font-size:13px; }
+    .book-section .margin-note { font-size:16px !important; margin-top:16px; }
+    .book-project-image { height:105px; }
+    .book-project-stack { margin:18px 0; }
+    .book-feature-list { gap:12px; }
+    .face-scroll .paged-cover .portrait-wrap { width:72px; height:72px; margin:12px 0; }
+    .face-scroll .paged-cover h1 { font-size:42px; margin:8px 0 12px; }
+    .face-scroll .paged-cover .cover-introduction { font-size:18px; }
+    .face-scroll .paged-cover .professional-title { font-size:12px; line-height:1.7; }
+    .face-scroll .paged-cover h2.tagline { font-size:25px; }
+    .face-scroll .paged-cover .cover-divider { margin:14px 0; }
+    .face-scroll .paged-cover .button { margin-top:18px; }
+    .face-scroll .contents-page { padding:16px 22px; }
+    .reader-position > span:first-of-type { max-width:125px; }
+}
+@media(max-width:699px) {
+    .paged-project-dialog { height:calc(100svh - 24px); max-height:calc(100svh - 24px); }
+    .paged-project-dialog .dialog-content { padding:20px 18px 12px; }
+    .project-book-header { padding-bottom:16px; }
+    .paged-project-dialog .dialog-content h2 { font-size:35px; }
+    .paged-project-dialog .dialog-content .dialog-subtitle { font-size:14px; line-height:1.5; }
+    .paged-project-dialog .modal-text-page .feature-list { grid-template-columns:1fr; gap:10px; font-size:14px; }
+    .paged-project-dialog .modal-text-page p { font-size:16px; line-height:1.6; }
+    .paged-project-dialog .modal-text-page .badges span { font-size:13px; }
+    .project-book-controls { margin-top:12px; padding-top:10px; }
+}
+@media(max-height:700px) {
+    .site-header { flex-basis:48px; height:48px; padding-block:5px; }
+    .journal-stage { padding-bottom:80px; }
+    .stage-caption { height:16px; font-size:8px; }
+    .face-scroll > .chapter,.face-scroll > .chapter.cover { padding:14px 18px; }
+    .paper-face .page-topline { height:34px; }
+    .paper-face .page-bottomline { height:28px; }
+    .book-section .chapter-header { margin-bottom:16px; }
+    .book-section .chapter-header h2 { font-size:28px; margin-top:8px; }
+    .book-section .chapter-intro { margin-top:7px; }
+    .book-section .about-lead img { width:48px; height:48px; margin-bottom:12px; }
+    .book-section p,.book-section .about-lead p { line-height:1.5; }
+    .book-section .degree-card { padding:16px; }
+    .book-section .degree-card > svg { width:24px; height:24px; margin-bottom:10px; }
+    .book-section .degree-card h3 { font-size:24px; }
+    .book-section .skill-groups { gap:12px; }
+    .book-section .skill-group { padding-bottom:10px; }
+    .book-section .badges span { padding:3px 7px; }
+    .book-section .margin-note { margin-top:12px; }
+    .book-section .small-serif { font-size:20px; }
+    .book-section .short-rule { margin:14px 0; }
+    .book-section .contact-row { padding:9px 0; }
+    .book-section .education-row { margin-top:15px; }
+    .book-section .resume-placeholder { padding:17px 12px; }
+    .book-section .resume-placeholder { padding:12px; }
+    .book-section .resume-placeholder h3 { font-size:22px; margin-bottom:12px; }
+    .book-section .resume-placeholder p { margin-bottom:12px; }
+    .book-section .resume-file { margin-bottom:8px; }
+    .book-section .resume-file svg { width:28px; height:28px; }
+    .book-section .resume-placeholder .badge { font-size:12px; padding:4px 8px; }
+    .book-section blockquote { font-size:18px; padding:10px 14px; margin-top:18px; line-height:1.4; }
+    .book-section blockquote span { margin-top:8px; }
+    .book-project-image { height:80px; }
+    .book-project-stack { margin:14px 0; }
+    .page-subheading { font-size:23px; margin-bottom:12px; }
+    .book-feature-list { font-size:14px; line-height:1.4; gap:8px; }
+    .face-scroll .paged-cover .portrait-wrap,.face-scroll .paged-cover .cover-kicker { display:none; }
+    .face-scroll .paged-cover h1 { font-size:36px; }
+    .face-scroll .paged-cover h2.tagline { font-size:23px; }
+    .face-scroll .paged-cover .cover-divider { margin:10px 0; }
+    .face-scroll .contents-bottom { display:none; }
+    .face-scroll .back-cover { gap:9px; }
+    .face-scroll .back-cover > .eyebrow { display:none; }
+    .face-scroll .back-cover > svg { width:24px; height:24px; }
+    .face-scroll .back-cover h2 { font-size:32px; }
+    .face-scroll .back-cover .button { margin-top:0; }
+    .closing-notes h2 { font-size:29px; }
+    .project-book-header { padding-bottom:12px; }
+    .paged-project-dialog .dialog-content { padding-top:16px; }
+    .paged-project-dialog .dialog-content h2 { font-size:30px; }
+    .paged-project-dialog .modal-text-page p { line-height:1.5; }
+    .paged-project-dialog .modal-text-page h3 { font-size:23px; margin-bottom:12px; }
+}
+@media(max-height:600px) and (min-width:600px) {
+    .face-scroll .contents-nav ol { display:grid; grid-template-columns:1fr 1fr; column-gap:24px; }
+    .face-scroll .contents-nav li + li { margin-top:0; }
+    .contents-dialog .contents-nav ol { display:grid; grid-template-columns:1fr 1fr; column-gap:20px; }
+    .contents-dialog .contents-nav li + li { margin-top:0; }
+    .project-page-overview .book-project-image { float:left; width:43%; height:120px; margin:0 22px 0 0; }
+    .project-page-overview .book-project-stack { margin:0 0 18px; }
+    .book-feature-list { grid-template-columns:1fr 1fr; line-height:1.35; }
+    .project-page-resources .dialog-links { margin-top:16px; padding-top:12px; }
+    .project-resource-button { margin-top:12px; }
+    .book-section .resume-file { display:none; }
+    .book-section .degree-card { padding:13px; }
+    .book-section .degree-card > svg { width:18px; height:18px; margin-bottom:6px; }
+    .book-section .contact-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .book-section .contact-row { align-items:flex-start; }
+    .book-section .thank-you { margin:14px 0 20px; }
+    .paged-project-dialog .dialog-links { margin-top:14px; padding-top:10px; }
+}

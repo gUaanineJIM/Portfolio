@@ -1,0 +1,42 @@
+<?php
+
+// Physical faces, in reading order. Add a face here when adding longer content.
+// Keep an even face count: every leaf has a front and a back. Personal text stays in portfolio.php.
+return [
+    'pages' => [
+        ['view' => 'cover', 'label' => 'Cover', 'slug' => 'cover', 'chapter' => 0, 'kind' => 'cover'],
+        ['view' => 'contents', 'label' => 'Contents', 'slug' => 'contents', 'chapter' => null],
+        ['view' => 'introduction', 'label' => 'Introduction', 'slug' => 'about', 'chapter' => 1],
+        ['view' => 'connections', 'label' => 'A personal journal', 'slug' => 'opening-note', 'chapter' => 1],
+        ['view' => 'about', 'part' => 'bio', 'label' => 'About me', 'slug' => 'about-me', 'chapter' => 1],
+        ['view' => 'about', 'part' => 'background', 'label' => 'Background', 'slug' => 'background', 'chapter' => 1],
+        ['view' => 'about', 'part' => 'objective', 'label' => 'My objective', 'slug' => 'objective', 'chapter' => 1],
+        ['view' => 'about', 'part' => 'interests', 'label' => 'Interests', 'slug' => 'interests', 'chapter' => 1],
+        ['view' => 'skills', 'part' => 0, 'label' => 'Languages', 'slug' => 'skills', 'chapter' => 2],
+        ['view' => 'skills', 'part' => 1, 'label' => 'Frameworks', 'slug' => 'frameworks', 'chapter' => 2],
+        ['view' => 'skills', 'part' => 2, 'label' => 'Databases & tools', 'slug' => 'databases', 'chapter' => 2],
+        ['view' => 'skills', 'part' => 3, 'label' => 'In practice', 'slug' => 'skills-practice', 'chapter' => 2],
+        ['view' => 'project', 'project' => 0, 'part' => 'overview', 'label' => 'iKwenta', 'slug' => 'projects', 'chapter' => 3],
+        ['view' => 'project', 'project' => 0, 'part' => 'purpose', 'label' => 'iKwenta · Purpose', 'slug' => 'ikwenta-purpose', 'chapter' => 3],
+        ['view' => 'project', 'project' => 0, 'part' => 'features', 'label' => 'iKwenta · Features', 'slug' => 'ikwenta-features', 'chapter' => 3],
+        ['view' => 'project', 'project' => 0, 'part' => 'resources', 'label' => 'iKwenta · Links', 'slug' => 'ikwenta-links', 'chapter' => 3],
+        ['view' => 'project', 'project' => 1, 'part' => 'overview', 'label' => 'HRIS', 'slug' => 'hris', 'chapter' => 3],
+        ['view' => 'project', 'project' => 1, 'part' => 'purpose', 'label' => 'HRIS · Purpose', 'slug' => 'hris-purpose', 'chapter' => 3],
+        ['view' => 'project', 'project' => 1, 'part' => 'features', 'label' => 'HRIS · Features', 'slug' => 'hris-features', 'chapter' => 3],
+        ['view' => 'project', 'project' => 1, 'part' => 'resources', 'label' => 'HRIS · Links', 'slug' => 'hris-links', 'chapter' => 3],
+        ['view' => 'experience', 'part' => 0, 'label' => 'The beginning', 'slug' => 'experience', 'chapter' => 4],
+        ['view' => 'experience', 'part' => 1, 'label' => 'Academic projects', 'slug' => 'academic-projects', 'chapter' => 4],
+        ['view' => 'experience', 'part' => 2, 'label' => 'OJT journey', 'slug' => 'ojt', 'chapter' => 4],
+        ['view' => 'experience', 'part' => 3, 'label' => 'Backend development', 'slug' => 'backend', 'chapter' => 4],
+        ['view' => 'experience', 'part' => 4, 'label' => 'What’s next', 'slug' => 'personal-projects', 'chapter' => 4],
+        ['view' => 'education', 'part' => 'degree', 'label' => 'Education', 'slug' => 'education', 'chapter' => 5],
+        ['view' => 'education', 'part' => 'certifications', 'label' => 'Certifications', 'slug' => 'credentials', 'chapter' => 5],
+        ['view' => 'education', 'part' => 'training', 'label' => 'Training', 'slug' => 'training', 'chapter' => 5],
+        ['view' => 'education', 'part' => 'achievements', 'label' => 'Achievements', 'slug' => 'achievements', 'chapter' => 5],
+        ['view' => 'resume', 'part' => 'summary', 'label' => 'Professional summary', 'slug' => 'resume', 'chapter' => 6],
+        ['view' => 'resume', 'part' => 'document', 'label' => 'Résumé', 'slug' => 'resume-document', 'chapter' => 6],
+        ['view' => 'contact', 'part' => 'links', 'label' => 'Contact', 'slug' => 'contact', 'chapter' => 7],
+        ['view' => 'contact', 'part' => 'thanks', 'label' => 'Thank you', 'slug' => 'thank-you', 'chapter' => 7],
+        ['view' => 'back-cover', 'label' => 'Back cover', 'slug' => 'back-cover', 'chapter' => 7, 'kind' => 'cover'],
+    ],
+];
