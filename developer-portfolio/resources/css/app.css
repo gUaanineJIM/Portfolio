@@ -3,6 +3,8 @@
 @import './project-dialog.css';
 @import './pagination.css';
 @import './expressive.css';
+@import './compact-journal.css';
+@import './page-fit.css';
 
 @source '../views/**/*.blade.php';
 @source '../js/**/*.js';

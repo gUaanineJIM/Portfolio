@@ -49,7 +49,7 @@ body { background:radial-gradient(ellipse at 6% 80%,color-mix(in srgb,var(--cora
 .cover-edition { display:flex; align-items:center; justify-content:center; gap:9px; font-size:10px; line-height:1.4; letter-spacing:.12em; color:var(--accent); }
 .edition-line { width:28px; height:1px; background:var(--coral); }
 .cover-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); align-items:center; gap:22px; width:100%; }
-.portrait-art { position:relative; width:100%; max-width:238px; height:clamp(138px,28svh,260px); margin:auto; padding:0; border:0; background:transparent; perspective:1100px; isolation:isolate; }
+.portrait-art { position:relative; width:100%; max-width:238px; height:clamp(138px,28svh,260px); margin:auto; place-self:center; padding:0; border:0; background:transparent; perspective:1100px; isolation:isolate; }
 .portrait-card { position:absolute; inset:10px 6px 23px; display:block; transform:rotate(-5deg); transform-style:preserve-3d; transition:transform 500ms cubic-bezier(.22,1,.36,1); border-radius:46% 44% 13% 11%; }
 .portrait-front,.portrait-back { position:absolute; inset:0; display:flex; backface-visibility:hidden; -webkit-backface-visibility:hidden; border:7px solid var(--paper); border-radius:inherit; overflow:hidden; box-shadow:0 8px 18px var(--shadow); }
 .portrait-front { transform:translateZ(.5px); }
@@ -101,6 +101,9 @@ body { background:radial-gradient(ellipse at 6% 80%,color-mix(in srgb,var(--cora
     .contents-trigger-label { font-size:12px; }
 }
 @media(max-width:480px) {
+    .brand { font-size:19px; line-height:1; gap:8px; }
+    .brand > span:last-child { white-space:nowrap; }
+    .brand-caption { font-size:8px; margin-top:5px; letter-spacing:.12em; }
     .face-scroll > .art-cover { padding:14px 18px; gap:10px; }
     .cover-hero { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; }
     .portrait-art { height:190px; }
@@ -120,18 +123,41 @@ body { background:radial-gradient(ellipse at 6% 80%,color-mix(in srgb,var(--cora
     .edition-line { width:18px; }
 }
 @media(max-height:700px) {
+    .book-section .chapter-header { margin-bottom:16px; }
     .stage-caption { height:16px; padding-bottom:4px; }
     .chapter-rail { display:none; }
     .stage-meta { display:flex; justify-content:space-between; font-size:8px; letter-spacing:.08em; }
     .face-scroll > .art-cover { padding:12px 20px; gap:10px; }
     .cover-edition { display:none; }
     .portrait-art { height:175px; }
+    .portrait-back { gap:8px; padding:9px; }
+    .portrait-back small { display:none; }
+    .portrait-back strong { font-size:20px; }
     .face-scroll .art-cover h1 { font-size:32px; }
     .face-scroll .art-cover .cover-introduction { font-size:17px; margin-bottom:6px; }
     .face-scroll .art-cover .professional-title { font-size:12px; }
     .face-scroll .art-cover h2.tagline { font-size:22px; }
 }
+@media(max-height:850px) and (min-height:701px) {
+    .face-scroll > .art-cover { gap:12px; padding-block:18px; }
+    .portrait-back { gap:8px; padding:10px; }
+    .portrait-back small { display:none; }
+}
+@media(max-height:600px) and (min-width:600px) {
+    .project-page-overview { display:block; }
+    .book-section .chapter-header { margin-bottom:12px; }
+    .face-scroll > .art-cover { gap:7px; padding-block:8px; }
+    .portrait-art { height:160px; }
+    .face-scroll .art-cover h1 { font-size:29px; margin-bottom:8px; }
+    .face-scroll .art-cover .professional-title { font-size:11px; }
+    .face-scroll .art-cover .cover-actions .button { padding:8px 16px; }
+    .book-section .thank-you { margin:10px 0 12px; }
+}
 @media(max-height:650px) and (max-width:480px) {
+    .face-scroll > .book-section { padding:10px 16px; }
+    .book-section .chapter-header { margin-bottom:12px; }
+    .book-section > p,.book-section .about-lead p { font-size:15px; }
+    .book-feature-list { gap:6px; }
     .face-scroll > .art-cover { padding:10px 16px; gap:9px; }
     .portrait-art { height:145px; }
     .face-scroll .art-cover h1 { font-size:24px; }

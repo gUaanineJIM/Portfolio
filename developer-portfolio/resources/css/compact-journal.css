@@ -1,0 +1,211 @@
+/* Fuller authored faces: content begins at the top and uses the available paper. */
+.face-scroll > .filled-page { justify-content:flex-start; gap:16px; padding:24px 30px; }
+.filled-page .chapter-header { margin:0; }
+.filled-page .chapter-header h2 { font-size:36px; }
+.filled-page .chapter-header h2 { margin-top:8px; }
+.filled-page .chapter-header .chapter-intro { margin-top:8px; }
+.filled-page h3 { font-size:26px; }
+.filled-page p { font-size:16px; line-height:1.6; color:var(--muted); }
+.journal-panel { border:1px solid color-mix(in srgb,var(--chapter-accent) 20%,var(--paper)); background:color-mix(in srgb,var(--chapter-accent) 5%,var(--paper)); border-radius:5px; padding:18px; }
+.journal-panel h3 { margin-bottom:10px; color:var(--ink); }
+.profile-intro { display:flex; align-items:center; gap:18px; }
+.profile-intro img { width:100px; height:120px; object-fit:cover; object-position:center 20%; border-radius:4px; flex-shrink:0; }
+.profile-page .journal-panel { flex:1; display:flex; flex-direction:column; justify-content:center; }
+.page-colophon { display:flex; justify-content:space-between; gap:12px; font-size:13px; color:var(--chapter-accent); }
+.toolkit-groups { flex:1; min-height:0; display:flex; flex-direction:column; gap:16px; }
+.toolkit-group { flex:1; display:flex; flex-direction:column; justify-content:center; }
+.toolkit-group .badges { gap:8px; }
+.toolkit-group .badges span { font-size:14px; padding:5px 9px; }
+.compact-skill-list { display:none; }
+.face-scroll > .project-full-page { gap:14px; }
+.project-full-page .project-hero-image { flex:1; flex-shrink:1; min-height:85px; height:auto; margin:0; border:1px solid var(--line); border-radius:5px; }
+.project-hero-image img { width:100%; height:100%; object-fit:contain; object-position:center; }
+.project-hero-image figcaption { position:absolute; bottom:8px; right:8px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:3px; padding:3px 7px; font-size:12px; }
+.project-page-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; color:var(--muted); font-size:13px; line-height:1.4; }
+.project-full-page > .button,.resume-page > .button { width:100%; min-height:42px; }
+.career-timeline { list-style:none; margin:0; padding:0; flex:1; display:flex; flex-direction:column; }
+.career-timeline li { flex:1; padding:16px 0 16px 20px; border-left:2px solid color-mix(in srgb,var(--chapter-accent) 45%,var(--paper)); border-bottom:1px solid var(--line); }
+.career-timeline li:first-child { padding-top:6px; }
+.career-timeline li:last-child { border-bottom:0; }
+.career-timeline .timeline-date { font-size:13px; color:var(--chapter-accent); margin-bottom:5px; }
+.career-timeline h3 { margin-bottom:8px; }
+.school-history { flex:1; display:flex; flex-direction:column; }
+.school-history section { flex:1; padding:14px 0; border-bottom:1px solid var(--line); display:flex; flex-direction:column; justify-content:center; }
+.school-history section:last-child { border-bottom:0; }
+.school-history section > div { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+.school-history h3 { font-size:22px; }
+.school-history span { font-size:13px; color:var(--chapter-accent); flex-shrink:0; }
+.main-degree .eyebrow { font-size:12px; color:var(--chapter-accent); }
+.main-degree h3 { margin-block:6px; }
+.main-degree .badges { margin-top:10px; }
+.credential-list { padding:0; margin:0; list-style:none; flex:1; display:flex; flex-direction:column; }
+.credential-list li { flex:1; display:flex; align-items:center; gap:12px; padding:16px 0; border-bottom:1px solid var(--line); font-size:16px; line-height:1.6; }
+.credential-list li:last-child { border-bottom:0; }
+.credential-list svg { color:var(--chapter-accent); }
+.resume-page .resume-preview { flex:1; min-height:80px; flex-shrink:1; overflow:hidden; position:relative; display:flex; justify-content:center; background:var(--left); border:1px solid var(--line); border-radius:5px; margin:0; }
+.resume-preview img { display:block; height:100%; width:100%; object-fit:contain; min-height:0; }
+.resume-preview > span { position:absolute; inset:auto 0 0; display:flex; align-items:center; justify-content:center; gap:9px; padding:9px; background:var(--paper); border-top:1px solid var(--line); font-size:14px; color:var(--accent-strong); }
+.contact-page .contact-links { flex:1; margin:0; display:flex; flex-direction:column; }
+.contact-page .contact-row { flex:1; padding:12px 0; min-width:0; }
+.contact-page .contact-row > span { min-width:0; overflow-wrap:anywhere; font-size:14px; }
+.contact-page .contact-thanks { font-family:var(--font-serif); font-size:22px; color:var(--chapter-accent); }
+.contact-page > .button { width:100%; }
+.modal-project-credit { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; margin-bottom:14px; }
+.project-dialog .modal-project-credit { font-size:14px; color:var(--accent); }
+.portrait-front img { object-position:center 22%; }
+@media(min-height:900px) and (min-width:900px) {
+    .face-scroll > .filled-page { padding:28px 36px; gap:22px; }
+    .filled-page .chapter-header h2 { font-size:42px; }
+    .journal-panel { padding:24px; }
+    .profile-intro img { width:130px; height:160px; }
+    .project-full-page .project-hero-image { min-height:180px; }
+}
+@media(max-height:850px) {
+    .face-scroll > .filled-page { gap:8px; padding:14px 24px; }
+    .filled-page .chapter-header h2 { font-size:32px; }
+    .filled-page h3 { font-size:24px; }
+    .filled-page p { font-size:14px; line-height:1.5; }
+    .profile-intro img { width:78px; height:100px; }
+    .journal-panel { padding:12px 15px; }
+    .journal-panel h3 { margin-bottom:7px; }
+    .toolkit-groups { gap:12px; }
+    .toolkit-group .badges span { font-size:13px; padding:4px 8px; }
+    .toolkit-group .badges { display:none; }
+    .toolkit-group .compact-skill-list { display:block; font-size:14px; line-height:1.5; }
+    .profile-intro img { width:62px; height:82px; }
+    .profile-page .journal-panel { padding:10px 12px; }
+    .journal-panel h3 { font-size:22px; }
+    .project-full-page .badges span { font-size:13px; padding:4px 8px; }
+    .career-timeline li { padding:10px 0 10px 16px; }
+    .career-timeline h3 { margin-bottom:6px; }
+    .school-history section { padding:10px 0; }
+    .school-history h3 { font-size:21px; }
+    .main-degree { display:grid; grid-template-columns:1.2fr 1fr; gap:4px 18px; align-items:center; }
+    .main-degree h3 { grid-column:1; grid-row:1/4; font-size:23px; margin:0; }
+    .main-degree .eyebrow,.main-degree > p,.main-degree .badges { grid-column:2; margin:0; }
+    .contact-page .chapter-header .chapter-intro { font-size:13px; }
+    .contact-page .chapter-header .chapter-intro { display:none; }
+    .contact-page .contact-row { padding:7px 0; }
+    .contact-page .contact-row > span { gap:4px; }
+    .contact-page .contact-thanks { font-size:20px; }
+    .credential-list li { padding:12px 0; font-size:15px; line-height:1.5; }
+}
+@media(max-width:480px) {
+    .face-scroll > .filled-page { padding:16px; gap:12px; }
+    .filled-page .chapter-header h2 { font-size:30px; }
+    .profile-intro { gap:12px; align-items:flex-start; }
+    .profile-intro img { width:65px; height:85px; }
+    .profile-intro img { display:none; }
+    .main-degree { display:block; }
+    .main-degree h3 { font-size:23px; margin:5px 0; }
+    .main-degree .badges { margin-top:6px; }
+    .school-history h3 { font-size:19px; }
+    .school-history section > div { flex-wrap:nowrap; }
+    .toolkit-group .badges { display:none; }
+    .toolkit-group .compact-skill-list { display:block; font-size:14px; line-height:1.5; }
+    .project-page-meta { font-size:12px; }
+    .school-history section > div { flex-wrap:wrap; gap:4px; }
+    .school-history h3 { font-size:21px; }
+    .contact-page .contact-thanks { font-size:20px; }
+}
+@media(max-height:700px) {
+    .face-scroll > .filled-page { padding:12px 18px; gap:10px; }
+    .filled-page .chapter-header h2 { font-size:28px; }
+    .filled-page .chapter-header .chapter-intro { font-size:13px; margin-top:6px; line-height:1.4; }
+    .filled-page h3 { font-size:22px; }
+    .filled-page p { font-size:14px; line-height:1.45; }
+    .journal-panel { padding:10px 12px; }
+    .profile-intro img { width:58px; height:76px; }
+    .page-colophon { font-size:12px; }
+    .toolkit-group .badges { display:none; }
+    .toolkit-group .compact-skill-list { display:block; font-size:14px; line-height:1.55; }
+    .career-timeline li { padding:8px 0 8px 14px; }
+    .career-timeline .timeline-date { font-size:12px; margin-bottom:4px; }
+    .career-timeline h3 { font-size:22px; margin-bottom:5px; }
+    .school-history section { padding:6px 0; }
+    .school-history h3 { font-size:19px; }
+    .school-history p { font-size:13px; }
+    .main-degree h3 { font-size:23px; }
+    .main-degree .badges { margin-top:6px; }
+    .credential-list li { font-size:14px; padding:8px 0; line-height:1.45; gap:9px; }
+    .resume-page .resume-preview > span { font-size:13px; padding:6px; }
+    .project-full-page > .button,.resume-page > .button,.contact-page > .button { min-height:36px; padding:8px 14px; font-size:14px; }
+    .project-full-page .badges { gap:5px; }
+    .project-full-page .badges span { padding:3px 6px; font-size:12px; }
+    .project-hero-image figcaption { font-size:10px; padding:2px 5px; bottom:5px; right:5px; }
+    .contact-page .contact-row { padding:7px 0; gap:10px; }
+    .contact-page .contact-row > span { gap:4px; font-size:13px; }
+    .contact-page .contact-thanks { font-size:18px; }
+    .project-dialog .modal-project-credit { font-size:12px; line-height:1.4; margin-bottom:10px; }
+    .paged-project-dialog .modal-text-page p { font-size:14px; line-height:1.5; }
+}
+@media(max-height:650px) and (max-width:480px) {
+    .face-scroll > .filled-page { padding:10px 14px; gap:8px; }
+    .filled-page .chapter-header h2 { font-size:25px; margin-top:6px; }
+    .filled-page .chapter-header .eyebrow { font-size:9px; }
+    .filled-page h3 { font-size:21px; }
+    .filled-page p { font-size:13px; line-height:1.45; }
+    .profile-intro img { display:none; }
+    .profile-page .journal-panel { padding:0; border:0; background:none; }
+    .profile-page .page-colophon { display:none; }
+    .learning-page .school-history section:last-child { display:none; }
+    .contact-page .contact-thanks { display:none; }
+    .toolkit-group .compact-skill-list { font-size:13px; line-height:1.5; }
+    .toolkit-groups { gap:8px; }
+    .toolkit-group h3 { font-size:20px; margin-bottom:5px; }
+    .project-full-page .project-page-meta { display:none; }
+    .career-timeline h3 { font-size:20px; }
+    .career-timeline li { padding:6px 0 6px 12px; }
+    .credential-list li { font-size:13px; padding:6px 0; }
+    .main-degree { padding:8px 10px; }
+    .main-degree h3 { font-size:22px; }
+    .main-degree .eyebrow { font-size:11px; }
+    .main-degree .badges span { font-size:12px; padding:2px 6px; }
+    .school-history h3 { font-size:18px; }
+    .school-history span { font-size:11px; }
+    .school-history p { font-size:12px; }
+    .contact-page .chapter-intro { display:none; }
+    .contact-page .contact-thanks { font-size:16px; }
+}
+@media(max-height:800px) and (max-width:480px) {
+    .profile-page .journal-panel { padding:0; border:0; background:none; }
+    .career-timeline li { padding-block:4px; }
+    .career-timeline .timeline-date { margin-bottom:2px; }
+    .career-timeline h3 { margin-bottom:3px; }
+}
+@media(max-height:650px) and (max-width:480px) {
+    .resume-page .resume-preview { min-height:80px; }
+}
+@media(max-height:600px) and (min-width:600px) {
+    .face-scroll > .filled-page { gap:9px; padding:10px 18px; }
+    .face-scroll > .profile-page { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:auto 1fr auto; column-gap:14px; }
+    .profile-page > .chapter-header,.profile-page > .page-colophon { grid-column:1/-1; }
+    .profile-page > .profile-intro { grid-row:2; grid-column:1; flex-direction:column; }
+    .profile-page .journal-panel { grid-row:2; grid-column:auto; padding:9px; }
+    .profile-intro img { display:none; }
+    .toolkit-groups { flex-direction:row; gap:12px; }
+    .toolkit-group { justify-content:flex-start; }
+    .career-timeline { flex-direction:row; gap:14px; }
+    .career-timeline li { padding:8px 0 8px 12px; border-bottom:0; }
+    .career-timeline li:first-child { padding-top:8px; }
+    .school-history { flex-direction:row; gap:18px; }
+    .school-history section { border-bottom:0; }
+    .school-history section > div { flex-direction:column; gap:4px; }
+    .main-degree { display:grid; grid-template-columns:1fr 1fr; gap:4px 20px; align-items:center; }
+    .main-degree h3 { grid-column:1; grid-row:1/4; font-size:23px; margin:0; }
+    .main-degree .eyebrow,.main-degree > p,.main-degree .badges { grid-column:2; margin:0; }
+    .credential-list { display:grid; grid-template-columns:1fr 1fr; gap:0 24px; }
+    .credential-list li { padding:8px 0; }
+    .face-scroll > .resume-page { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr auto; column-gap:24px; }
+    .resume-page .chapter-header { grid-column:1; }
+    .resume-page .resume-preview { grid-column:2; grid-row:1/4; height:100%; }
+    .resume-page .resume-summary { grid-column:1; }
+    .resume-page .resume-summary { font-size:13px; line-height:1.4; }
+    .resume-page > .button { grid-column:1; }
+    .contact-page .contact-links { display:grid; grid-template-columns:1fr 1fr; gap:0 24px; }
+    .contact-page .contact-row { flex:initial; }
+    .face-scroll > .project-full-page { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); grid-template-rows:auto auto 1fr auto; }
+    .project-full-page .chapter-header { grid-column:1/-1; }
+    .project-full-page .project-hero-image { grid-column:1; grid-row:2/5; min-height:0; height:100%; }
+    .project-full-page .project-page-meta,.project-full-page > .badges,.project-full-page > .button { grid-column:2; }
+}
