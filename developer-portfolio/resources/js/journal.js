@@ -1,25 +1,24 @@
 import Alpine from 'alpinejs';
 import { BookNavigation, chapterForPage, spreadForPage, pagesInView, pageNumberLinks } from './book-navigation';
 import { swipeDirection } from './gestures';
+import { BookPageFitter } from './page-fit';
 
 const INTERACTIVE = 'button,a,input,textarea,select,label,summary,object,dialog,.link-placeholder,[contenteditable="true"],[role="button"],[data-no-flip]';
 const DURATION = 800;
+const pageFitters = new WeakMap();
 
 export function journal() { return {
     navigation: null, dark: document.documentElement.dataset.theme === 'dark',
     contentsOpen: false, isMobile: window.innerWidth < 900, ready: false,
     renderSpread: 0, halfway: false, motionStarted: false, peek: 0, portraitFlipped: false,
     startTouch: null, suppressClickUntil: 0, turnTimer: null, halfTimer: null, frame: null,
-    selectedProject: null, projectTrigger: null, projectClosing: false, projectCloseTimer: null, projectModalPage: 0, chapters: [], projects: [], bookPages: [],
+    selectedProject: null, projectTrigger: null, projectClosing: false, projectCloseTimer: null, chapters: [], projects: [], bookPages: [],
+    pageReadingTitle: '', pageReadingText: '', pageReadingTrigger: null,
     get projectPhotos() {
         const project = this.projects[this.selectedProject];
         if (!project) return [];
         return (project.gallery?.length ? project.gallery : [{src:project.image,alt:`${project.name} screenshot`,caption:''}]).slice(0,2);
     },
-    get projectModalPages() {
-        return [...this.projectPhotos.map((photo,index) => ({kind:'photo',photo,label:`Photo ${index+1}`})),{kind:'summary',label:'Overview'},{kind:'features',label:'Features'}];
-    },
-    get currentProjectModalPage() { return this.projectModalPages[this.projectModalPage]; },
     get lastPage() { return Math.max(0, this.bookPages.length-1); },
     get leafCount() { return this.bookPages.length / 2; },
     get hasNextChapter() { return this.bookPages.some(page => page.chapter > this.chapter); },
@@ -64,7 +63,12 @@ export function journal() { return {
         window.addEventListener('resize', this.onResize);
         this.media.addEventListener('change', this.onSystemTheme);
         this.motion.addEventListener('change', this.onMotion);
-        this.$nextTick(() => { this.frame = requestAnimationFrame(() => { this.ready = true; }); });
+        this.$nextTick(() => {
+            const fitter = new BookPageFitter(this.$refs.bookShell);
+            pageFitters.set(this.$refs.bookShell, fitter);
+            fitter.start();
+            this.frame = requestAnimationFrame(() => { this.ready = true; });
+        });
     },
     pageFromHash() {
         try { const index = this.bookPages.findIndex(page => page.slug === decodeURIComponent(location.hash.slice(1))); return index < 0 ? 0 : index; } catch { return 0; }
@@ -73,11 +77,11 @@ export function journal() { return {
     go(chapter) { const page = this.bookPages.findIndex(entry => entry.chapter === chapter); if (page >= 0) this.goPage(page); },
     nextChapter() { if (this.hasNextChapter) this.go(this.chapter + 1); },
     goPage(page, updateHash = true, focus = true) {
-        if (this.busy || this.$refs.projectDialog.open) return;
+        if (this.busy || this.$refs.projectDialog.open || this.$refs.pageReadingDialog.open) return;
         this.runTurn(this.navigation.begin(page), updateHash, focus);
     },
     step(direction) {
-        if (this.busy || this.contentsOpen || this.$refs.projectDialog.open) return;
+        if (this.busy || this.contentsOpen || this.$refs.projectDialog.open || this.$refs.pageReadingDialog.open) return;
         this.runTurn(this.navigation.step(direction), true, true);
     },
     runTurn(turn, updateHash, focus) {
@@ -148,11 +152,21 @@ export function journal() { return {
         return clone;
     },
     prepareMobileTurn(turn) {
+        pageFitters.get(this.$refs.bookShell)?.flush();
         const sheet = document.createElement('div'); sheet.className = 'mobile-turn-sheet'; sheet.setAttribute('x-ignore','');
-        sheet.append(this.cloneFace(turn.from,'front'),this.cloneFace(turn.to,'back'));
-        Alpine.mutateDom(() => this.$refs.mobileTurnLayer.replaceChildren(sheet));
-        // Preserve where the outgoing page was being read; reveal the next page at its top.
-        sheet.querySelector('.mobile-front .face-scroll').scrollTop = this.$root.querySelector(`[data-page="${turn.from}"] .face-scroll`).scrollTop;
+        sheet.style.transform = turn.forward ? 'rotateY(0deg)' : 'rotateY(-105deg)';
+        // The next page stays flat beneath an outgoing leaf. In reverse, the
+        // previous leaf unfolds over the current page; neither page swaps faces.
+        const underPage = turn.forward ? turn.to : turn.from;
+        const leafPage = turn.forward ? turn.from : turn.to;
+        const under = this.cloneFace(underPage, 'under');
+        sheet.append(this.cloneFace(leafPage, 'front'));
+        const shadow = document.createElement('div'); shadow.className = 'mobile-turn-shadow';
+        Alpine.mutateDom(() => this.$refs.mobileTurnLayer.replaceChildren(under, shadow, sheet));
+        for (const [clone, page] of [[under, underPage], [sheet, leafPage]]) {
+            clone.querySelector('.face-scroll').scrollTop = page === turn.from
+                ? this.$root.querySelector(`[data-page="${page}"] .face-scroll`).scrollTop : 0;
+        }
     },
     clearMobileTurn() {
         this.$refs.mobileTurnLayer.classList.remove('mobile-forward','mobile-backward');
@@ -166,7 +180,7 @@ export function journal() { return {
         } else this.step(page % 2 === 0 ? 1 : -1);
     },
     handleKey(event) {
-        if (this.$refs.projectDialog.open || this.contentsOpen || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('input,textarea,select,[contenteditable="true"],object')) return;
+        if (this.$refs.projectDialog.open || this.$refs.pageReadingDialog.open || this.contentsOpen || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('input,textarea,select,[contenteditable="true"],object')) return;
         if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); this.step(event.key === 'ArrowRight' ? 1 : -1); }
     },
     touchStart(event) {
@@ -197,14 +211,8 @@ export function journal() { return {
     },
     openProject(index, trigger) {
         if (this.busy || this.projectClosing || this.$refs.projectDialog.open || !this.projects[index]) return;
-        this.selectedProject = index; this.projectTrigger = trigger; this.projectModalPage = 0;
-        this.$nextTick(() => { this.$refs.projectDialog.showModal(); this.$refs.projectDialog.scrollTop = 0; document.body.classList.add('dialog-open'); });
-    },
-    moveProjectPage(direction) {
-        if (this.projectClosing) return;
-        const page = this.projectModalPage + direction;
-        if (page < 0 || page >= this.projectModalPages.length) return;
-        this.projectModalPage = page;
+        this.selectedProject = index; this.projectTrigger = trigger;
+        this.$nextTick(() => { this.$refs.projectDialog.showModal(); this.$refs.projectNotes.scrollTop = 0; document.body.classList.add('dialog-open'); });
     },
     closeProject() {
         if (!this.$refs.projectDialog.open || this.projectClosing) return;
@@ -220,12 +228,32 @@ export function journal() { return {
         clearTimeout(this.projectCloseTimer); this.projectClosing = false;
         document.body.classList.remove('dialog-open'); this.projectTrigger?.focus();
     },
-    trapProjectFocus(event) {
-        const controls = [...this.$refs.projectDialog.querySelectorAll('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')].filter(el => el.getClientRects().length);
+    readPage(page, trigger) {
+        if (this.busy || this.$refs.projectDialog.open || this.$refs.pageReadingDialog.open) return;
+        const content = this.$root.querySelector(`[data-page="${page}"] .face-scroll`);
+        this.pageReadingTitle = this.bookPages[page].label;
+        this.pageReadingText = content.innerText;
+        this.pageReadingTrigger = trigger;
+        this.$nextTick(() => {
+            this.$refs.pageReadingDialog.showModal();
+            this.$refs.pageReadingBody.scrollTop = 0;
+            document.body.classList.add('dialog-open');
+        });
+    },
+    closePageReading() { this.$refs.pageReadingDialog.close(); },
+    restorePageReadingFocus() {
+        document.body.classList.remove('dialog-open');
+        if (this.pageReadingTrigger?.getClientRects().length) this.pageReadingTrigger.focus();
+        else this.$refs.bookViewport.focus({preventScroll:true});
+    },
+    trapDialogFocus(event, dialog = this.$refs.projectDialog) {
+        const controls = [...dialog.querySelectorAll('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')].filter(el => el.getClientRects().length);
         const first=controls[0],last=controls.at(-1);
         if (controls.length===1 || (event.shiftKey && document.activeElement===first) || (!event.shiftKey && document.activeElement===last)) { event.preventDefault(); (event.shiftKey?last:first)?.focus(); }
     },
     destroy() {
+        pageFitters.get(this.$refs.bookShell)?.destroy();
+        pageFitters.delete(this.$refs.bookShell);
         cancelAnimationFrame(this.frame); clearTimeout(this.turnTimer); clearTimeout(this.halfTimer); clearTimeout(this.projectCloseTimer);
         window.removeEventListener('hashchange',this.onHash); window.removeEventListener('resize',this.onResize);
         this.media.removeEventListener('change',this.onSystemTheme); this.motion.removeEventListener('change',this.onMotion);
