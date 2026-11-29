@@ -1,0 +1,1 @@
+<x-book-section class="filled-page" title="Thank you for reading." eyebrow="ONE LAST NOTE"><p>Every connection is the start of a new chapter.</p><button class="button primary" type="button" @click="go(0)">Back to Cover</button></x-book-section>
