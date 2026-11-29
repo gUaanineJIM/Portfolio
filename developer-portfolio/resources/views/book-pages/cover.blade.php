@@ -4,7 +4,7 @@
         <button type="button" class="portrait-art" @click="portraitFlipped = !portraitFlipped" :aria-pressed="portraitFlipped" :aria-label="portraitFlipped ? 'Show portrait' : 'Flip portrait to read a note'" :class="{ 'is-flipped': portraitFlipped }">
             <span class="portrait-orbit orbit-coral" aria-hidden="true"></span><span class="portrait-orbit orbit-gold" aria-hidden="true"></span><span class="portrait-doodle" aria-hidden="true">✦</span>
             <span class="portrait-card">
-                <span class="portrait-front" :aria-hidden="portraitFlipped"><img src="{{ asset($portfolio['portrait']) }}" alt="Portrait placeholder — replace with your photo" width="420" height="480"><span class="portrait-code-stamp" aria-hidden="true"><x-icon name="code" size="22"/></span></span>
+                <span class="portrait-front" :aria-hidden="portraitFlipped"><img src="{{ asset($portfolio['portrait']) }}" alt="{{ $portfolio['portrait_alt'] }}" width="420" height="480"><span class="portrait-code-stamp" aria-hidden="true"><x-icon name="code" size="22"/></span></span>
                 <span class="portrait-back" :aria-hidden="!portraitFlipped"><x-icon name="leaf" size="25"/><strong>{{ $portfolio['tagline'] }}</strong><small>Always learning. Always building.</small></span>
             </span>
             <span class="portrait-tap-hint">tap to turn me</span>
