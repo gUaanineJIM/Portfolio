@@ -11,10 +11,24 @@ class PortfolioTest extends TestCase
         config(['database.default' => 'unconfigured', 'session.driver' => 'file', 'cache.default' => 'file']);
         $this->withoutVite()->get('/')->assertOk()
             ->assertSee('Behind the code.')->assertSee('Tools of the trade.')
-            ->assertSee('From idea to application.')->assertSee('A journey in progress.')
-            ->assertSee('Room to keep growing.')->assertSee('The story at a glance.')
+            ->assertSee('BU-Ugnayan')->assertSee('My experience.')
+            ->assertSee('Education &amp; honors.', false)->assertSee('My résumé.')
             ->assertSee('Let’s write what’s next.')->assertSee('Open My Portfolio')
             ->assertSee('iKwenta')->assertSee('HRIS');
+    }
+
+    public function test_project_faces_are_unique_and_resume_content_is_present(): void
+    {
+        $pages = config('book.pages');
+        $projects = array_values(array_filter($pages, fn ($page) => $page['view'] === 'project'));
+        $this->assertCount(count(config('portfolio.projects')), $projects);
+        $this->assertSame(range(0, count($projects) - 1), array_column($projects, 'project'));
+        $this->assertSame(0, count($pages) % 2);
+        $this->assertCount(count($pages), array_unique(array_column($pages, 'slug')));
+        $this->withoutVite()->get('/')->assertOk()->assertSee('Bicol University')->assertSee('Cum Laude')
+            ->assertSee('Quanby Solutions Inc.')->assertSee('Marcial O. Rañola Memorial School')
+            ->assertSee('https://github.com/gUaanineJIM')->assertSee('Floralingo')
+            ->assertSee('Pet Appointment System')->assertSee('Download Résumé');
     }
 
     public function test_missing_personal_links_and_resume_are_explicit_placeholders(): void
