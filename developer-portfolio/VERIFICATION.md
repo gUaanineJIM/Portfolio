@@ -1,40 +1,45 @@
-# Fixed-page journal verification
+# Résumé-populated journal verification
 
 Project: `D:\Portfolio\developer-portfolio`
-
 Local address: http://127.0.0.1:8000
 
-## Current behavior
+## Content and layout
 
-The eight chapters span 34 fixed faces on 17 double-sided leaves. The document and book faces do not scroll. Longer chapters are divided into authored pages, preserving their configured content. Desktop shows physical spreads; mobile shows one face at a time. The floating controls provide Previous/Next, contents, and a compact page-number strip.
+The supplied three-page résumé was extracted and all three rendered pages were reviewed. The portfolio now includes the graduation portrait extracted from the PDF; Bicol University BS Information Technology, 2022–2026, Cum Laude; Quanby Solutions Inc. internship, February–May 2026; documented skills, certificates, and June 2022 TESDA/eTESDA training; email, phone, GitHub, and spoken languages. A city-level location is used. The original PDF is available unchanged at `public/files/resume.pdf`, with a first-page preview image.
 
-Project dialogs are also paginated: each configured photo has its own page, followed by Overview and Features. Their controls and arrow keys navigate the dialog independently of the book. The résumé PDF opens separately rather than inside a scrolling embed.
+The book was consolidated from 34 faces to 22 faces on 11 leaves. About, technical skills, professional tools, experience, and education combine related material. Each of ten projects has exactly one main book face. iKwenta is retained from the original brief; HRIS is enriched from the résumé; the other eight résumé projects are added. Large flexible image areas and top-aligned panels use the paper instead of centering short sections in empty space.
 
-## Build and automated checks
+View Project opens one scrollable set of notes containing photos, role and dates, contribution, features, tech stack, and links. The header and close button remain visible above the scrolling body. An optional second photo appears in the same notes. The main book retains one fixed face per project. No database or external runtime API is required.
 
-- Laravel 12.74.0, PHP 8.2.12, Node.js 24.12.0, Vite 7.3.8.
-- Production asset build passed.
-- JavaScript: 12 tests passed. Checks cover every spread/mobile face in both directions, dynamic page totals, chapter ownership, same-spread selection, rapid input locking, stale callback rejection, bounds, compact number navigation, and swipe discrimination.
-- Laravel: 6 tests passed. Rendering works without a database connection; missing/configured links and résumé document/download states are covered.
-- All templates compile. File-based sessions/cache remain configured, with no migrations or database required.
+## Automated checks
 
-## Browser checks
+- Production Vite build passed.
+- JavaScript: 12 navigation and gesture tests passed.
+- PHP: 7 tests, 41 assertions passed, including unique project faces, even leaf count, unique slugs, résumé data, missing/configured links, and résumé download states.
+- The restricted agent environment uses the installed PHPUnit runner directly to avoid a PHP `is_readable()` bootstrap check affecting `php artisan test`. Command: `php vendor/phpunit/phpunit/phpunit --no-configuration --colors=never tests`, with `APP_ENV=testing`, `CACHE_STORE=array`, `SESSION_DRIVER=array`, `QUEUE_CONNECTION=sync`, and `MAIL_MAILER=array`. No vendor files were changed.
 
-- Measured **all 34 page bodies** at 1280×720, 1440×1050, 390×844, 320×740, 320×568, and 844×480. No book page had content overflow; the document had no horizontal or vertical overflow at those sizes.
-- The contents dialog fit the landscape viewport without overflow. All eight contents entries opened their correct physical chapter starts: pages 1, 3, 9, 13, 21, 26, 30, and 32.
-- The first Previous and last Next controls were disabled. Back to Cover returned to page 1. Number controls, chapter bookmarks, and forward/reverse physical turns remained functional.
-- Project dialog Photo, Overview, and Features pages were checked at desktop, portrait mobile, small portrait, and landscape sizes. No dialog scrolling was needed.
-- A temporary second-photo fixture verified the sequence Photo 1 → Photo 2 → Overview → Features at 320×568 and 844×480, with no content overflow. The fixture was removed afterward; each project retains its original single placeholder.
-- Modal arrow keys changed only the modal page; the underlying book position stayed unchanged. Modal first/last bounds, Escape dismissal, focus trapping, and return of focus to View Project were checked.
-- Main book/body overflow is hidden as part of the fixed viewport layout; content was measured independently to ensure it fits rather than merely hiding text below an edge.
-- Existing light/dark theme behavior and CSS 3D leaf rendering are preserved. No browser console errors or warnings were found during the pagination checks.
-- Temporary responsive viewport overrides were reset after verification.
+## Browser verification
 
-## Limits and future edits
+- Portrait centering fix: automatic fitting preserves horizontal CSS auto margins instead of converting them into fixed pixel margins, and the portrait has explicit grid centering. Checked six desktop/mobile/landscape sizes, including 1280×960 with a fitted, stacked cover. The portrait's center stayed within 0.06px of its grid area's center; no cover content was clipped. All book faces also fit in the tall desktop check.
 
-- Physical touchscreen feel and an OS-level reduced-motion setting were not tested. Gesture discrimination is unit-tested; CSS and JavaScript reduced-motion paths remain implemented.
-- Real personal images, links, institutions, credentials, and a résumé were not supplied. They remain clearly marked placeholders; the résumé links were exercised with a temporary file fixture.
-- Significantly longer replacement content needs additional authored faces in `config/book.php` and `resources/views/book-pages/`. These are deliberate book layouts, not an automatic text-flow system. Recheck the documented viewport sizes after expanding content, and keep the face count even.
-- No production deployment or Safari/Firefox-specific verification was performed.
+- Automatic fitting update: tested the author's longer About bio/objective/interests without changing `config/portfolio.php`. All 22 faces fit at 1440×1050, 1280×720, 390×844, 320×740, 320×568, and 844×480 (within one pixel of layout rounding). About body text ranged from 11.115px on the smallest layout to 15.792px on the large desktop. Resizing back restored the original larger result instead of cumulatively shrinking it.
+- At 320×568, Read larger showed the complete final Interests sentence at 16px, supported keyboard scrolling, kept the book on About, and restored focus after Escape.
+- A disposable local test page changed the bio through a test textarea/button to 1,258 characters, including a long unbroken word. The mutation observer refitted the page at 320×568; the larger reading view retained all three repeated paragraphs and the full long word. Replacing it with a short biography restored scale 1 and 13px body text. The test fixture was removed afterward; personal config was not edited.
 
-The README contains exact setup/startup commands, customization guidance, and the updated page-layout source map.
+- Mobile animation fix: sampled forward and reverse turns at 390×844. The base page stayed untransformed at a constant frame position; the moving leaf used the left spine as its origin, with zero translation and no `.mobile-back` face. Forward kept the destination underneath the outgoing leaf; reverse unfolded the previous leaf over the current page. This replaces the old sliding 180-degree card flip.
+- Checked turns at 320×568 and 844×480, plus a resize to desktop during a mobile turn. The correct destination settled, the temporary overlay was removed, and desktop used its native physical leaf animation. No console warnings/errors were recorded. Reduced-motion bypass remains in place; physical-device testing remains a limit.
+
+- Scrollable notes update: verified native keyboard scrolling at desktop, 390×844, 320×568, and 844×480. The notes body scrolled to its details and links with no horizontal overflow, while the title and close button stayed visible. No modal pagination controls remain. The underlying book URL stayed unchanged after scrolling and arrow input. Escape returned focus to View Project, and reopening reset notes to the top. No console warnings/errors were recorded.
+
+- Measured every one of the 22 book faces at 1440×1050, 1280×720, 390×844, 320×740, 320×568, and 844×480 against the final built assets. No face or document had horizontal or vertical overflow. Pages stay fixed without a scrolling reading panel.
+- Before the scrolling update, checked all 40 project dialog sheets at 320×568. This older pagination behavior has now been replaced by one scrollable notes body; current checks are recorded below.
+- Inspected the fuller two-project spread in both light and dark themes. Dark theme persisted after reload. A keyboard right arrow moved from the iKwenta/HRIS spread to the BU-Ugnayan/Floralingo spread. Last Next and Next chapter were disabled; Back to Cover worked.
+- Download Résumé downloaded the actual PDF through the browser. SHA-256 hashes matched between the supplied PDF, the project copy, and the downloaded file. The download copy is `C:\Users\Janine Ishe\Downloads\resume.pdf`.
+- No browser console warnings/errors were recorded. The visible preview was refreshed with the real photo and temporary viewport overrides were reset.
+- Blade templates compiled successfully. Shell HTTP checks were unavailable under the socket restrictions; local rendering and download were verified through the browser instead.
+
+## Editing and limits
+
+Personal content remains in `config/portfolio.php`. `config/book.php` generates one face per project and calculates chapter starts and a closing face automatically. Keep project names unique so their URL slugs remain unique. If substantially longer content is added, recheck viewport fit; these are authored fixed pages, not automatic text flow.
+
+Project screenshots are still clearly labeled local placeholders. No project repository/demo URLs or LinkedIn address were supplied, so none were invented. Certificate dates not present in the résumé are not invented. Physical touchscreen behavior, Safari/Firefox, and OS-level reduced motion were not tested; gesture discrimination has automated coverage and reduced-motion support remains implemented. No hosting deployment was performed.
