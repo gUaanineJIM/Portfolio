@@ -17,7 +17,7 @@ export function journal() { return {
     get projectPhotos() {
         const project = this.projects[this.selectedProject];
         if (!project) return [];
-        return (project.gallery?.length ? project.gallery : [{src:project.image,alt:`${project.name} screenshot`,caption:''}]).slice(0,2);
+        return project.gallery?.length ? project.gallery : [{src:project.image,alt:`${project.name} screenshot`,caption:''}];
     },
     get lastPage() { return Math.max(0, this.bookPages.length-1); },
     get leafCount() { return this.bookPages.length / 2; },
