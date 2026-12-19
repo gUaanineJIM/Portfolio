@@ -67,6 +67,7 @@ Edit **`config/portfolio.php`**. It contains your name, initials, professional t
 | Name and text | Change `name`, `initials`, `title`, `tagline`, and the bio fields. |
 | Portrait | The résumé photo is already saved at `public/images/portrait.jpg`. Replace this file or update `portrait` and `portrait_alt`. A centered square or portrait crop works best in the large artistic frame. Visitors can tap the portrait to flip it and read your tagline. |
 | Project screenshots | Replace the SVG placeholders with local PNG/WebP/JPEG images. Set each project’s `image` for its book overview, and add one or two entries to `gallery` for the details modal. Each gallery entry has `src`, `alt`, and `caption`; image paths are relative to `public/`. Both photos appear together in the same scrollable notes. Current previews are labeled illustrations, not actual screenshots. |
+| BU-Ugnayan screenshots | Nine screenshots from `Downloads/Projects/bu-ugnayan` are already imported under `public/images/bu-ugnayan/` and wired to the BU-Ugnayan `image` and `gallery` entries. |
 | Email | Set `email` to your real email address. The contact chapter then creates the `mailto:` link. |
 | Social links | Set `github` and `linkedin` to complete HTTPS URLs. |
 | Project links | Set each project’s `github` and `demo` to complete HTTPS URLs. Null or invalid values show “Not added yet” instead of a dead link. |
@@ -89,6 +90,7 @@ After config edits, run `php artisan config:clear` if you previously cached conf
 - Horizontal swipes of at least 65px turn a page; vertical and diagonal gestures do not change pages.
 - Project details use the native accessible `<dialog>`, with a modal focus trap, Escape dismissal, and focus restored to the triggering button.
 - Project notes open smoothly as one scrollable modal containing all photos, the overview, features, tech stack, and links. The title and close button stay visible. There are no modal Previous/Next controls; scrolling inside the notes leaves the book on its current page. The notes region supports keyboard scrolling and resets to the top when reopened.
+- Each project photo is clickable and opens the original full-size image in a separate browser tab; the project-notes modal remains dedicated to project details.
 - Theme follows the system until explicitly toggled. The visitor’s choice is stored under `portfolio-theme` in localStorage; blocked storage falls back safely.
 - All fonts, images, styles, and scripts are local. The animation uses native CSS 3D transforms and Alpine.js without an additional animation library.
 - JavaScript is required for the book interactions; a no-script message explains this.
