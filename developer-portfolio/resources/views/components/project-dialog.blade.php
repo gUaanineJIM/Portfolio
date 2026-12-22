@@ -13,7 +13,7 @@
             <p class="modal-project-credit"><span x-text="projects[selectedProject]?.role"></span><span x-show="projects[selectedProject]?.period" x-text="projects[selectedProject]?.period"></span></p>
             <div class="project-gallery" :class="{ 'has-two': projectPhotos.length > 1 }">
                 <template x-for="(photo, index) in projectPhotos" :key="index">
-                    <figure class="project-photo"><img :src="'/' + photo.src.replace(/^\/+/, '')" :alt="photo.alt || projects[selectedProject]?.name + ' screenshot'"><figcaption x-show="photo.caption" x-text="photo.caption"></figcaption></figure>
+                    <figure class="project-photo"><a class="project-photo-button" :href="'/' + photo.src.replace(/^\/+/, '')" target="_blank" rel="noopener noreferrer" :aria-label="'Open full-size image: ' + (photo.alt || projects[selectedProject]?.name + ' screenshot')"><img :src="'/' + photo.src.replace(/^\/+/, '')" :alt="photo.alt || projects[selectedProject]?.name + ' screenshot'"><span class="project-photo-hint">Open full size</span></a><figcaption x-show="photo.caption" x-text="photo.caption"></figcaption></figure>
                 </template>
             </div>
             <div class="project-detail-grid">
