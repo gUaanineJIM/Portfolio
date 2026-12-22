@@ -35,6 +35,7 @@ View Project opens one scrollable set of notes containing photos, role and dates
 - Before the scrolling update, checked all 40 project dialog sheets at 320×568. This older pagination behavior has now been replaced by one scrollable notes body; current checks are recorded below.
 - Inspected the fuller two-project spread in both light and dark themes. Dark theme persisted after reload. A keyboard right arrow moved from the iKwenta/HRIS spread to the BU-Ugnayan/Floralingo spread. Last Next and Next chapter were disabled; Back to Cover worked.
 - Download Résumé downloaded the actual PDF through the browser. SHA-256 hashes matched between the supplied PDF, the project copy, and the downloaded file. The download copy is `C:\Users\Janine Ishe\Downloads\resume.pdf`.
+- BU-Ugnayan now uses 9 imported local JPG screenshots. The main project face loads the landing screenshot, and the View Project dialog loaded all 9 gallery images with non-zero natural dimensions.
 - No browser console warnings/errors were recorded. The visible preview was refreshed with the real photo and temporary viewport overrides were reset.
 - Blade templates compiled successfully. Shell HTTP checks were unavailable under the socket restrictions; local rendering and download were verified through the browser instead.
 
