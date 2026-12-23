@@ -191,21 +191,31 @@ return [
         ],
         [
             'name' => 'Hiraya De Kasuotan',
-            'subtitle' => 'eCommerce clothing store frontend',
-            'category' => 'FRONTEND PROJECT',
+            'subtitle' => 'Responsive eCommerce Clothing Store Frontend',
+            'category' => 'FRONTEND DEVELOPMENT',
             'role' => 'Frontend Developer',
-            'period' => 'Dec 2023',
+            'period' => 'December 2023',
             'image' => 'images/project-placeholder.svg',
-            'description' => 'A responsive HTML and CSS frontend for an online clothing store. I designed a user-friendly product showcase to improve the browsing and shopping experience.',
-            'stack' => ['HTML', 'CSS'],
-            'features' => ['Clothing product showcase', 'Responsive layouts', 'Shopping interface design'],
+            'description' => 'Designed and developed a responsive eCommerce clothing store frontend using HTML and CSS. The project focuses on creating an intuitive and visually appealing shopping interface that allows users to browse clothing collections, explore product displays, and navigate through an organized storefront. Emphasis was placed on layout consistency, visual presentation, usability, and responsive design to provide a smooth browsing experience across different screen sizes.',
+            'stack' => [
+                'HTML5',
+                'CSS3',
+                'Responsive Web Design'
+            ],
+            'features' => [
+                'Clothing Product Showcase – Organized product displays for browsing clothing collections.',
+                'Responsive Layout – Adaptable interface designed for different screen sizes and devices.',
+                'eCommerce Storefront Design – Structured shopping interface with a clean and intuitive layout.',
+                'User-Friendly Navigation – Organized page structure to improve browsing and accessibility.',
+                'Visual Consistency – Consistent typography, spacing, colors, and styling throughout the interface.'
+            ],
             'github' => null,
             'demo' => null,
         ],
     ],
     'journey' => [
         ['date' => '2023–2025', 'title' => 'Academic projects', 'description' => 'Built web and desktop applications using Java, C#, PHP, and Laravel.'],
-        ['date' => 'Aug–Dec 2025', 'title' => 'BU-Ugnayan', 'description' => 'Backend Developer & System Tester for Bicol University’s organization platform.'],
+        ['date' => 'Aug–Dec 2025', 'title' => 'BU-Ugnayan', 'description' => 'Backend Developer & QA and System Tester for Bicol University’s organization platform.'],
         ['date' => 'Feb–May 2026', 'title' => 'Quanby Solutions', 'description' => 'Designed the HRIS PostgreSQL schema and developed NestJS APIs.'],
     ],
 ];
